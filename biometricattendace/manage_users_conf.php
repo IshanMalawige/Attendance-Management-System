@@ -1,4 +1,9 @@
 <?php  
+session_start();
+if (!isset($_SESSION['Admin-name'])) {
+    http_response_code(403);
+    exit();
+}
 //Connect to database
 require'connectDB.php';
 

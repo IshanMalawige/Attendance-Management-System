@@ -1,5 +1,9 @@
 <?php 
 session_start();
+if (!isset($_SESSION['Admin-name'])) {
+    http_response_code(403);
+    exit();
+}
 require('connectDB.php');
 
 if (isset($_POST['dev_add'])) {
